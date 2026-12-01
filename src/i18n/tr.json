@@ -3,9 +3,23 @@
     "question": "Hâlâ aklında olan ne?",
     "record": "Rüyanı kaydet",
     "recordText": "Yazarak kaydet",
+    "saved": "Rüya kaydedildi",
     "streak": {
       "one": "{{count}} gecedir kayıt var",
       "other": "{{count}} gecedir kayıt var"
     }
+  },
+  "record": {
+    "placeholder": "Aklında ne kaldıysa yaz. Tek bir görüntü de yeter.",
+    "lucid": "Rüyada olduğumu fark ettim",
+    "clarity": "Ne kadar net hatırlıyorsun?",
+    "clarityValue": "Netlik {{value}}",
+    "save": "Kaydet",
+    "cancel": "Vazgeç",
+    "emptyBody": "Önce rüyandan bir şey yaz.",
+    "saveFailed": "Kaydedilemedi. Metnin duruyor, tekrar dene.",
+    "discardTitle": "Yazdıkların silinsin mi?",
+    "discardKeep": "Yazmaya devam et",
+    "discardConfirm": "Sil"
   }
 }

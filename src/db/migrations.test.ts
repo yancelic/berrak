@@ -1,27 +1,5 @@
-import { DatabaseSync } from 'node:sqlite';
-
-import { migrate, migrations, type MigrationDb } from './migrations';
-
-// Runs the real SQL against Node's built-in SQLite through the same async surface expo-sqlite exposes.
-function openDb() {
-  const raw = new DatabaseSync(':memory:');
-  const db = {
-    execAsync: async (sql: string) => void raw.exec(sql),
-    getFirstAsync: async (sql: string) => raw.prepare(sql).get() ?? null,
-    withTransactionAsync: async (task: () => Promise<void>) => {
-      raw.exec('BEGIN');
-      try {
-        await task();
-        raw.exec('COMMIT');
-      } catch (e) {
-        raw.exec('ROLLBACK');
-        throw e;
-      }
-    },
-  } as unknown as MigrationDb;
-  const version = () => (raw.prepare('PRAGMA user_version').get() as { user_version: number }).user_version;
-  return { raw, db, version };
-}
+import { migrate, migrations } from './migrations';
+import { openTestDb as openDb } from './test-db';
 
 describe('migrate', () => {
   it('creates the schema from scratch', async () => {

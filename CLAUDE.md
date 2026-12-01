@@ -48,8 +48,11 @@ Hangi skill'i neden kullandığını kısaca belirt.
 
 ## Çalışma şekli
 
-- Her özelliğe başlamadan önce kısa bir plan yaz (etkilenen dosyalar, veri modeli değişikliği, test planı) ve onay al.
-- Küçük adımlarla ilerle; her adım çalışır durumda bitsin.
+- Bir grup özellik için tek bir plan yaz (özellik başına: etkilenen dosyalar, veri modeli değişikliği, test planı) ve bir kez onay al. Onaydan sonra özellikleri arka arkaya, her özellikten sonra durmadan yap.
+- Yalnızca şu durumlarda dur ve sor: yeni bağımlılık, kullanıcının vermesi gereken bir karar (metin, süre, tasarım), kapsam dışı bir şey ya da planın tutmadığı bir durum.
+- Her özellik çalışır durumda ve ayrı bir commit olarak bitsin (testler geçmiş). Push'u grubun sonunda yap.
+- Telefonda deneme grubun sonunda toplu yapılır.
+- Kısa ve az token harcayarak çalış: gereksiz ara rapor yazma.
 - Bitirdiğinde: tip kontrolü (`tsc --noEmit`), lint ve testleri çalıştır, sonucu söyle.
 - `docs/SPEC.md`'deki **kapsam dışı** listesinde olan bir şeyi kendiliğinden ekleme. Faydalı olacağını düşünüyorsan öner, ekleme.
 

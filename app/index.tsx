@@ -1,3 +1,5 @@
+import { router, useLocalSearchParams } from 'expo-router';
+import { useEffect } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -6,6 +8,13 @@ import { colors, font, minTouch, radius, space } from '@/lib/theme';
 
 export default function Today() {
   const insets = useSafeAreaInsets();
+  const { saved } = useLocalSearchParams<{ saved?: string }>();
+
+  useEffect(() => {
+    if (!saved) return;
+    const timer = setTimeout(() => router.setParams({ saved: undefined }), 4000);
+    return () => clearTimeout(timer);
+  }, [saved]);
   const today = new Date().toLocaleDateString(getLang(), { weekday: 'long', day: 'numeric', month: 'long' });
 
   return (
@@ -15,16 +24,22 @@ export default function Today() {
         <Text style={styles.question} accessibilityRole="header">
           {t('home.question')}
         </Text>
+        {saved && (
+          <Text style={styles.saved} accessibilityLiveRegion="polite">
+            {t('home.saved')}
+          </Text>
+        )}
       </View>
 
       <View style={[styles.horizon, { paddingBottom: insets.bottom + space.lg }]}>
         <Pressable
           accessibilityRole="button"
           style={({ pressed }) => [styles.record, pressed && styles.pressed]}
+          onPress={() => router.push('/record')}
         >
           <Text style={styles.recordLabel}>{t('home.record')}</Text>
         </Pressable>
-        <Pressable accessibilityRole="button" style={styles.secondary}>
+        <Pressable accessibilityRole="button" style={styles.secondary} onPress={() => router.push('/record')}>
           <Text style={styles.secondaryLabel}>{t('home.recordText')}</Text>
         </Pressable>
       </View>
@@ -37,6 +52,7 @@ const styles = StyleSheet.create({
   top: { flex: 1, paddingHorizontal: space.lg, gap: space.sm },
   date: { ...font.caption, color: colors.textMuted },
   question: { ...font.title, color: colors.text },
+  saved: { ...font.body, color: colors.accent, marginTop: space.md },
   horizon: {
     backgroundColor: colors.surface,
     paddingHorizontal: space.lg,

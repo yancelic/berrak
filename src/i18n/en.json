@@ -3,9 +3,23 @@
     "question": "What do you still remember?",
     "record": "Record your dream",
     "recordText": "Write it down",
+    "saved": "Dream saved",
     "streak": {
       "one": "{{count}} night in a row",
       "other": "{{count}} nights in a row"
     }
+  },
+  "record": {
+    "placeholder": "Write whatever stayed with you. A single image is enough.",
+    "lucid": "I knew I was dreaming",
+    "clarity": "How clearly do you remember it?",
+    "clarityValue": "Clarity {{value}}",
+    "save": "Save",
+    "cancel": "Cancel",
+    "emptyBody": "Write something about your dream first.",
+    "saveFailed": "Couldn't save. Your text is still here, try again.",
+    "discardTitle": "Delete what you wrote?",
+    "discardKeep": "Keep writing",
+    "discardConfirm": "Delete"
   }
 }
