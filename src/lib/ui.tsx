@@ -1,3 +1,4 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
 import type { ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
@@ -6,15 +7,19 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { t } from './i18n';
 import { colors, font, minTouch, radius, space } from './theme';
 
+export type IconName = keyof typeof Ionicons.glyphMap;
+
 type ButtonProps = {
   label: string;
+  icon?: IconName;
   onPress: () => void;
   kind?: 'primary' | 'secondary' | 'quiet';
   busy?: boolean;
   style?: StyleProp<ViewStyle>;
 };
 
-export function Button({ label, onPress, kind = 'primary', busy, style }: ButtonProps) {
+export function Button({ label, icon, onPress, kind = 'primary', busy, style }: ButtonProps) {
+  const ink = kind === 'primary' ? colors.onAccent : kind === 'quiet' ? colors.textMuted : colors.text;
   return (
     <Pressable
       accessibilityRole="button"
@@ -22,10 +27,40 @@ export function Button({ label, onPress, kind = 'primary', busy, style }: Button
       onPress={onPress}
       style={({ pressed }) => [styles.button, styles[kind], pressed && styles.pressed, style]}
     >
+      {icon && <Ionicons name={icon} size={22} color={ink} />}
       <Text style={[styles.buttonLabel, kind === 'primary' ? styles.onAccent : kind === 'quiet' && styles.muted]}>
         {label}
       </Text>
     </Pressable>
+  );
+}
+
+/** Icon-only control; `label` is what screen readers announce. */
+export function IconButton({ icon, label, onPress, color = colors.text, size = 26 }: {
+  icon: IconName;
+  label: string;
+  onPress: () => void;
+  color?: string;
+  size?: number;
+}) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      hitSlop={8}
+      onPress={onPress}
+      style={({ pressed }) => [styles.iconButton, pressed && styles.pressed]}
+    >
+      <Ionicons name={icon} size={size} color={color} />
+    </Pressable>
+  );
+}
+
+export function BackButton() {
+  return (
+    <View style={styles.back}>
+      <IconButton icon="chevron-back" label={t('common.back')} onPress={() => router.back()} />
+    </View>
   );
 }
 
@@ -47,9 +82,7 @@ export function Screen({ title, children, footer }: { title: string; children: R
   const insets = useSafeAreaInsets();
   return (
     <View style={[styles.screen, { paddingTop: insets.top }]}>
-      <Pressable accessibilityRole="button" onPress={() => router.back()} style={styles.back}>
-        <Text style={styles.backLabel}>{t('common.back')}</Text>
-      </Pressable>
+      <BackButton />
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
         <Text style={styles.title} accessibilityRole="header">
           {title}
@@ -67,13 +100,21 @@ export function SectionLabel({ children }: { children: ReactNode }) {
 
 export const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.bg },
-  back: { minHeight: minTouch, justifyContent: 'center', paddingHorizontal: space.lg, alignSelf: 'flex-start' },
-  backLabel: { ...font.body, color: colors.textMuted },
+  back: { paddingHorizontal: space.sm, alignSelf: 'flex-start' },
+  iconButton: { width: minTouch, height: minTouch, alignItems: 'center', justifyContent: 'center' },
   content: { paddingHorizontal: space.lg, paddingBottom: space.xl, gap: space.md },
   title: { ...font.title, color: colors.text },
   footer: { paddingHorizontal: space.lg, paddingTop: space.md, backgroundColor: colors.surface, gap: space.sm },
   section: { ...font.caption, color: colors.textMuted, marginTop: space.md },
-  button: { minHeight: minTouch, borderRadius: radius.pill, alignItems: 'center', justifyContent: 'center', paddingHorizontal: space.lg },
+  button: {
+    minHeight: minTouch,
+    borderRadius: radius.pill,
+    flexDirection: 'row',
+    gap: space.sm,
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingHorizontal: space.lg,
+  },
   primary: { backgroundColor: colors.accent },
   secondary: { borderWidth: 1, borderColor: colors.border },
   quiet: {},

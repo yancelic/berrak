@@ -119,6 +119,7 @@ export default function Record() {
             <AudioPlayback uri={form.audioUri} />
             <Button
               label={t('voice.remove')}
+              icon="trash-outline"
               kind="quiet"
               onPress={() => {
                 if (tempAudio && form.audioUri) deleteAudio(form.audioUri);

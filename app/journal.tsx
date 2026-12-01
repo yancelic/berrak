@@ -9,7 +9,7 @@ import { topTags } from '@/features/stats/stats';
 import { formatNight } from '@/lib/date';
 import { getLang, t } from '@/lib/i18n';
 import { colors, font, minTouch, radius, space } from '@/lib/theme';
-import { Button, Chip, styles as ui } from '@/lib/ui';
+import { BackButton, Button, Chip, styles as ui } from '@/lib/ui';
 
 export default function Journal() {
   const db = useSQLiteContext();
@@ -29,9 +29,7 @@ export default function Journal() {
 
   return (
     <View style={[ui.screen, { paddingTop: insets.top }]}>
-      <Pressable accessibilityRole="button" onPress={() => router.back()} style={ui.back}>
-        <Text style={ui.backLabel}>{t('common.back')}</Text>
-      </Pressable>
+      <BackButton />
       <FlatList
         data={shown}
         keyExtractor={(d) => String(d.id)}
@@ -66,7 +64,7 @@ export default function Journal() {
           dreams.length === 0 ? (
             <View style={{ gap: space.md }}>
               <Text style={ui.textMuted}>{t('journal.empty')}</Text>
-              <Button label={t('home.recordText')} onPress={() => router.push('/record')} />
+              <Button label={t('home.recordText')} icon="create-outline" onPress={() => router.push('/record')} />
             </View>
           ) : (
             <Text style={ui.textMuted}>{t('journal.noMatch')}</Text>

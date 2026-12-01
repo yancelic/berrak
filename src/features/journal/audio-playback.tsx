@@ -13,5 +13,12 @@ export function AudioPlayback({ uri }: { uri: string }) {
     player.play();
   };
 
-  return <Button label={status.playing ? t('audio.pause') : t('audio.play')} kind="secondary" onPress={toggle} />;
+  return (
+    <Button
+      label={status.playing ? t('audio.pause') : t('audio.play')}
+      icon={status.playing ? 'pause' : 'play'}
+      kind="secondary"
+      onPress={toggle}
+    />
+  );
 }

@@ -1,7 +1,7 @@
 import { Redirect, router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useCallback, useEffect, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { listDreams, type Dream } from '@/db/dreams';
@@ -13,9 +13,13 @@ import { planWbtb } from '@/features/wbtb/wbtb';
 import { isNight } from '@/lib/date';
 import { getLang, t } from '@/lib/i18n';
 import { colors, font, minTouch, space } from '@/lib/theme';
-import { Button } from '@/lib/ui';
+import { Button, IconButton } from '@/lib/ui';
 
-const LINKS = ['journal', 'stats', 'settings'] as const;
+const LINKS = [
+  ['journal', 'book-outline'],
+  ['stats', 'stats-chart-outline'],
+  ['settings', 'settings-outline'],
+] as const;
 
 export default function Today() {
   const db = useSQLiteContext();
@@ -49,10 +53,8 @@ export default function Today() {
   return (
     <View style={[styles.screen, { paddingTop: insets.top }]}>
       <View style={styles.links}>
-        {LINKS.map((r) => (
-          <Pressable key={r} accessibilityRole="link" onPress={() => router.push(`/${r}`)} style={styles.link}>
-            <Text style={styles.muted}>{t(`home.${r}`)}</Text>
-          </Pressable>
+        {LINKS.map(([r, icon]) => (
+          <IconButton key={r} icon={icon} label={t(`home.${r}`)} color={colors.textMuted} onPress={() => router.push(`/${r}`)} />
         ))}
       </View>
 
@@ -95,11 +97,11 @@ export default function Today() {
         <NightStrip nights={lastNights(dreams, tonight, 14)} />
         <Text style={styles.caption}>{days > 0 ? t('home.streak', { count: days }) : t('home.noStreak')}</Text>
         {night ? (
-          <Button label={t('home.recordText')} kind="secondary" onPress={recordText} />
+          <Button label={t('home.recordText')} icon="create-outline" kind="secondary" onPress={recordText} />
         ) : (
           <>
-            <Button label={t('home.record')} onPress={recordVoice} style={{ minHeight: minTouch + space.md }} />
-            <Button label={t('home.recordText')} kind="quiet" onPress={recordText} />
+            <Button label={t('home.record')} icon="mic-outline" onPress={recordVoice} style={{ minHeight: minTouch + space.md }} />
+            <Button label={t('home.recordText')} icon="create-outline" kind="quiet" onPress={recordText} />
           </>
         )}
       </View>
@@ -109,8 +111,7 @@ export default function Today() {
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.bg },
-  links: { flexDirection: 'row', justifyContent: 'flex-end', gap: space.md, paddingHorizontal: space.lg },
-  link: { minHeight: minTouch, justifyContent: 'center' },
+  links: { flexDirection: 'row', justifyContent: 'flex-end', paddingHorizontal: space.sm },
   top: { flex: 1, paddingHorizontal: space.lg, paddingTop: space.md, gap: space.md },
   date: { ...font.caption, color: colors.textMuted },
   title: { ...font.title, color: colors.text },

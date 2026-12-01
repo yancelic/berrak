@@ -54,10 +54,10 @@ export function VoiceRecorder({ autoStart, onRecorded }: Props) {
           <Text style={{ ...font.title, color: colors.accent }} accessibilityLiveRegion="polite">
             {t('voice.recording', { time: clock(state.durationMillis) })}
           </Text>
-          <Button label={t('voice.stop')} onPress={stop} />
+          <Button label={t('voice.stop')} icon="stop" onPress={stop} />
         </>
       ) : (
-        <Button label={t('voice.start')} kind="secondary" onPress={start} />
+        <Button label={t('voice.start')} icon="mic-outline" kind="secondary" onPress={start} />
       )}
       {denied && <Text style={{ ...font.body, color: colors.accent }}>{t('voice.denied')}</Text>}
     </View>

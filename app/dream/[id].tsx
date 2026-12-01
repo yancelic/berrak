@@ -58,10 +58,11 @@ export default function DreamDetail() {
         <>
           <Button
             label={t('dream.edit')}
+            icon="create-outline"
             kind="secondary"
             onPress={() => router.push({ pathname: '/record', params: { id: dream.id } })}
           />
-          <Button label={t('dream.delete')} kind="quiet" onPress={confirmDelete} />
+          <Button label={t('dream.delete')} icon="trash-outline" kind="quiet" onPress={confirmDelete} />
         </>
       }
     >
