@@ -1,0 +1,11 @@
+{
+  "home": {
+    "question": "Hâlâ aklında olan ne?",
+    "record": "Rüyanı kaydet",
+    "recordText": "Yazarak kaydet",
+    "streak": {
+      "one": "{{count}} gecedir kayıt var",
+      "other": "{{count}} gecedir kayıt var"
+    }
+  }
+}

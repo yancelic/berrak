@@ -1,0 +1,11 @@
+{
+  "home": {
+    "question": "What do you still remember?",
+    "record": "Record your dream",
+    "recordText": "Write it down",
+    "streak": {
+      "one": "{{count}} night in a row",
+      "other": "{{count}} nights in a row"
+    }
+  }
+}
