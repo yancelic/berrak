@@ -25,7 +25,7 @@ export default function Today() {
           {t('home.question')}
         </Text>
         <View style={{ flexDirection: 'row', gap: space.md }}>
-          {(['journal', 'stats'] as const).map((r) => (
+          {(['journal', 'stats', 'settings'] as const).map((r) => (
             <Pressable key={r} accessibilityRole="link" onPress={() => router.push(`/${r}`)} style={{ minHeight: minTouch, justifyContent: 'center' }}>
               <Text style={styles.secondaryLabel}>{t(`home.${r}`)}</Text>
             </Pressable>
