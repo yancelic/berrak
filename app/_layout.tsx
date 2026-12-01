@@ -6,11 +6,13 @@ import { SQLiteProvider } from 'expo-sqlite';
 import { StatusBar } from 'expo-status-bar';
 
 import { migrate } from '@/db/migrations';
+import { useNotifications } from '@/features/reality-check/use-notifications';
 import { SettingsProvider, useSettings } from '@/features/settings/settings-context';
 import { colors } from '@/lib/theme';
 
 function Navigator() {
   const { settings } = useSettings();
+  useNotifications(settings);
   // Remount on language change so every screen re-reads its strings.
   return (
     <Stack

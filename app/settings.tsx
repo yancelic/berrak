@@ -8,6 +8,7 @@ import { shareExport } from '@/features/settings/export';
 import { useSettings } from '@/features/settings/settings-context';
 import { Stepper } from '@/features/settings/stepper';
 import { formatHm, parseHm } from '@/lib/date';
+import { requestNotificationPermission } from '@/lib/notifications';
 import { t } from '@/lib/i18n';
 import { colors, font, minTouch, space } from '@/lib/theme';
 import { Button, Chip, Screen, SectionLabel, styles as ui } from '@/lib/ui';
@@ -30,6 +31,12 @@ export default function SettingsScreen() {
   const setStart = (m: number) => update('rcStart', formatHm(clamp(m, 5 * 60, end - 60)));
   const setEnd = (m: number) => update('rcEnd', formatHm(clamp(m, start + 60, 23 * 60 + 30)));
 
+  // Ask for notification permission when a reminder is switched on, before the plan is rebuilt.
+  async function toggleReminder(key: 'rcEnabled' | 'wbtbEnabled', on: boolean) {
+    if (on) setNotifGranted(await requestNotificationPermission());
+    update(key, on);
+  }
+
   async function exportAll() {
     setExportFailed(false);
     try {
@@ -51,7 +58,7 @@ export default function SettingsScreen() {
       {!notifGranted && (s.rcEnabled || s.wbtbEnabled) && <Text style={styles.note}>{t('settings.permissionOff')}</Text>}
 
       <SectionLabel>{t('settings.rc')}</SectionLabel>
-      <Toggle label={t('settings.rcEnabled')} value={s.rcEnabled} onChange={(v) => update('rcEnabled', v)} />
+      <Toggle label={t('settings.rcEnabled')} value={s.rcEnabled} onChange={(v) => toggleReminder('rcEnabled', v)} />
       {s.rcEnabled && (
         <>
           <Stepper label={t('settings.rcFrom')} value={s.rcStart} onMinus={() => setStart(start - 30)} onPlus={() => setStart(start + 30)} />
@@ -72,7 +79,7 @@ export default function SettingsScreen() {
         onMinus={() => update('bedtime', formatHm(parseHm(s.bedtime) - 15))}
         onPlus={() => update('bedtime', formatHm(parseHm(s.bedtime) + 15))}
       />
-      <Toggle label={t('settings.wbtbEnabled')} value={s.wbtbEnabled} onChange={(v) => update('wbtbEnabled', v)} />
+      <Toggle label={t('settings.wbtbEnabled')} value={s.wbtbEnabled} onChange={(v) => toggleReminder('wbtbEnabled', v)} />
       {s.wbtbEnabled && (
         <Stepper
           label={t('settings.wbtbHours')}
