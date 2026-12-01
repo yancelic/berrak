@@ -38,6 +38,8 @@ export default function Record() {
   const [suggestions, setSuggestions] = useState<string[]>([]);
   const [loaded, setLoaded] = useState(editId === null);
   const [dirty, setDirty] = useState(false);
+  // The home button starts recording once; after that the recorder waits for a tap.
+  const [autoStart, setAutoStart] = useState(params.voice === '1');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<'emptyBody' | 'saveFailed' | null>(null);
 
@@ -127,8 +129,9 @@ export default function Record() {
           </View>
         ) : (
           <VoiceRecorder
-            autoStart={params.voice === '1'}
+            autoStart={autoStart}
             onRecorded={(uri) => {
+              setAutoStart(false);
               setTempAudio(true);
               set('audioUri', uri);
             }}
