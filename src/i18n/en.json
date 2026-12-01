@@ -1,4 +1,8 @@
 {
+  "common": {
+    "back": "Back",
+    "cancel": "Cancel"
+  },
   "home": {
     "question": "What do you still remember?",
     "record": "Record your dream",
@@ -7,19 +11,141 @@
     "streak": {
       "one": "{{count}} night in a row",
       "other": "{{count}} nights in a row"
-    }
+    },
+    "noStreak": "Record your first dream this morning",
+    "lastNights": "Last 14 nights",
+    "wbtbAt": "WBTB alarm at {{time}}",
+    "editIntention": "Edit intention",
+    "journal": "Journal",
+    "stats": "Stats",
+    "settings": "Settings"
+  },
+  "journal": {
+    "title": "Journal",
+    "search": "Search your dreams",
+    "empty": "No dreams recorded yet. Record your first one when you wake up.",
+    "noMatch": "No dreams match this search.",
+    "lucid": "Lucid",
+    "audio": "Voice note",
+    "audioOnly": "Voice recording"
+  },
+  "dream": {
+    "edit": "Edit",
+    "delete": "Delete",
+    "deleteTitle": "Delete this dream?",
+    "deleteBody": "Its voice recording is deleted too. This can't be undone.",
+    "missing": "This dream wasn't found"
   },
   "record": {
     "placeholder": "Write whatever stayed with you. A single image is enough.",
     "lucid": "I knew I was dreaming",
     "clarity": "How clearly do you remember it?",
     "clarityValue": "Clarity {{value}}",
+    "mood": "Mood",
+    "titleLabel": "Title",
+    "titlePlaceholder": "Optional",
+    "tags": "Tags",
+    "tagsPlaceholder": "flying, old house",
     "save": "Save",
-    "cancel": "Cancel",
-    "emptyBody": "Write something about your dream first.",
+    "emptyBody": "Write something about your dream or record it first.",
     "saveFailed": "Couldn't save. Your text is still here, try again.",
     "discardTitle": "Delete what you wrote?",
     "discardKeep": "Keep writing",
     "discardConfirm": "Delete"
+  },
+  "mood": {
+    "calm": "Calm",
+    "happy": "Happy",
+    "neutral": "Neutral",
+    "anxious": "Anxious",
+    "scared": "Scared"
+  },
+  "voice": {
+    "start": "Record by voice",
+    "stop": "Stop recording",
+    "recording": "Recording {{time}}",
+    "remove": "Delete voice note",
+    "denied": "No microphone access. You can allow it for Berrak in your phone's settings."
+  },
+  "audio": {
+    "play": "Play recording",
+    "pause": "Pause"
+  },
+  "stats": {
+    "title": "Stats",
+    "week": "7 nights",
+    "month": "30 nights",
+    "dreams": "Dreams recorded",
+    "lucid": "Lucid dreams",
+    "nights": "Nights with a record",
+    "streak": "Current streak",
+    "chart": "Last {{count}} nights",
+    "chartLegend": "Short mark: recorded. Tall mark: lucid dream.",
+    "tags": "Most used tags",
+    "noTags": "Tags you add to your dreams show up here."
+  },
+  "settings": {
+    "title": "Settings",
+    "language": "Language",
+    "langDevice": "Phone language",
+    "rc": "Reality check",
+    "rcEnabled": "Remind me during the day",
+    "rcFrom": "From",
+    "rcTo": "Until",
+    "rcCount": "Times per day",
+    "sleep": "Sleep",
+    "bedtime": "Bedtime",
+    "wbtbEnabled": "WBTB alarm",
+    "wbtbHours": "After bedtime",
+    "wbtbHoursValue": "{{hours}} hours",
+    "wbtbNote": "This alarm is a notification. It may stay silent when your phone is muted or in focus mode. For a wake-up that matters, also set your phone's own alarm.",
+    "permissionOff": "Notifications are off. Allow them for Berrak in your phone's settings to get reminders.",
+    "data": "Data",
+    "export": "Export dreams",
+    "exportNote": "All entries are shared as one JSON file. Voice recordings are not included.",
+    "exportFailed": "Export failed. Try again."
+  },
+  "rc": {
+    "title": "Reality check",
+    "prompts": {
+      "1": "Pinch your nose and try to breathe. Can you?",
+      "2": "Look at your hands and count your fingers.",
+      "3": "Read some text, look away, then read it again. Did it change?",
+      "4": "Check the time twice. Is it the same?",
+      "5": "Do you remember how you got here?",
+      "6": "Push a finger against your palm. Does it go through?",
+      "7": "Flip a light switch. Does the light respond?",
+      "8": "Is anything around you odd? Could you be dreaming?"
+    }
+  },
+  "wbtb": {
+    "notifTitle": "Time for WBTB",
+    "notifBody": "Stay awake for a few minutes, repeat your intention, then go back to sleep."
+  },
+  "mild": {
+    "title": "Before you fall back asleep",
+    "step1": "Recall the dream you just had. One small detail is enough.",
+    "step2": "Repeat your intention to yourself:",
+    "step3": "Imagine going back into that dream and noticing that you are dreaming.",
+    "done": "Back to sleep"
+  },
+  "intention": {
+    "title": "Tonight's intention",
+    "default": "Tonight I will notice that I'm dreaming.",
+    "label": "Your intention",
+    "signs": "Signs from recent dreams",
+    "noSigns": "As you tag your dreams, the ones that keep coming back show up here.",
+    "save": "Save"
+  },
+  "onboarding": {
+    "title1": "A lucid dream is one where you know you're dreaming",
+    "body1": "Berrak can't promise you one. It helps you record your dreams, remember them better, and keep up habits that have been tried in research.",
+    "title2": "Reality checks during the day",
+    "body2": "A few notifications a day each ask you to do a quick test. Once it's a habit, you may ask the same question in a dream.",
+    "title3": "WBTB: wake up, then go back to sleep",
+    "body3": "A short wake-up a few hours after bedtime, then back to sleep with your intention. You can turn it on in settings.",
+    "next": "Continue",
+    "allow": "Allow notifications",
+    "skip": "Not now"
   }
 }

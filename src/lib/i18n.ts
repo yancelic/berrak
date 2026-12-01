@@ -13,7 +13,7 @@ export function deviceLang(): Lang {
   return getLocales()[0]?.languageCode === 'en' ? 'en' : 'tr';
 }
 
-// shortcut: changing the language does not re-render mounted screens; add a context when the settings screen lands.
+// Set by SettingsProvider; the root layout remounts the navigator when it changes.
 let current: Lang = deviceLang();
 
 export function setLang(lang: Lang) {

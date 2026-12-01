@@ -1,4 +1,8 @@
 {
+  "common": {
+    "back": "Geri",
+    "cancel": "Vazgeç"
+  },
   "home": {
     "question": "Hâlâ aklında olan ne?",
     "record": "Rüyanı kaydet",
@@ -7,19 +11,141 @@
     "streak": {
       "one": "{{count}} gecedir kayıt var",
       "other": "{{count}} gecedir kayıt var"
-    }
+    },
+    "noStreak": "Bu sabah ilk kaydını yap",
+    "lastNights": "Son 14 gece",
+    "wbtbAt": "WBTB alarmı {{time}}",
+    "editIntention": "Niyeti düzenle",
+    "journal": "Günlük",
+    "stats": "İstatistik",
+    "settings": "Ayarlar"
+  },
+  "journal": {
+    "title": "Günlük",
+    "search": "Rüyalarda ara",
+    "empty": "Henüz kayıtlı rüya yok. İlk kaydı sabah uyanınca yap.",
+    "noMatch": "Bu aramayla eşleşen rüya yok.",
+    "lucid": "Lucid",
+    "audio": "Ses kaydı",
+    "audioOnly": "Sesli kayıt"
+  },
+  "dream": {
+    "edit": "Düzenle",
+    "delete": "Sil",
+    "deleteTitle": "Bu rüya silinsin mi?",
+    "deleteBody": "Ses kaydı da silinir. Bu işlem geri alınamaz.",
+    "missing": "Bu rüya bulunamadı"
   },
   "record": {
     "placeholder": "Aklında ne kaldıysa yaz. Tek bir görüntü de yeter.",
     "lucid": "Rüyada olduğumu fark ettim",
     "clarity": "Ne kadar net hatırlıyorsun?",
     "clarityValue": "Netlik {{value}}",
+    "mood": "Ruh hâli",
+    "titleLabel": "Başlık",
+    "titlePlaceholder": "İsteğe bağlı",
+    "tags": "Etiketler",
+    "tagsPlaceholder": "uçmak, eski ev",
     "save": "Kaydet",
-    "cancel": "Vazgeç",
-    "emptyBody": "Önce rüyandan bir şey yaz.",
-    "saveFailed": "Kaydedilemedi. Metnin duruyor, tekrar dene.",
+    "emptyBody": "Önce rüyandan bir şey yaz ya da sesli kaydet.",
+    "saveFailed": "Kaydedilemedi. Yazdıkların duruyor, tekrar dene.",
     "discardTitle": "Yazdıkların silinsin mi?",
     "discardKeep": "Yazmaya devam et",
     "discardConfirm": "Sil"
+  },
+  "mood": {
+    "calm": "Huzurlu",
+    "happy": "Mutlu",
+    "neutral": "Nötr",
+    "anxious": "Kaygılı",
+    "scared": "Korkmuş"
+  },
+  "voice": {
+    "start": "Sesle kaydet",
+    "stop": "Kaydı bitir",
+    "recording": "Kaydediliyor {{time}}",
+    "remove": "Ses kaydını sil",
+    "denied": "Mikrofon izni yok. Telefonun ayarlarından Berrak için mikrofonu açabilirsin."
+  },
+  "audio": {
+    "play": "Kaydı dinle",
+    "pause": "Duraklat"
+  },
+  "stats": {
+    "title": "İstatistik",
+    "week": "7 gece",
+    "month": "30 gece",
+    "dreams": "Kaydedilen rüya",
+    "lucid": "Lucid rüya",
+    "nights": "Kayıt olan gece",
+    "streak": "Şu anki seri",
+    "chart": "Son {{count}} gece",
+    "chartLegend": "Kısa çizgi: kayıt var. Uzun çizgi: lucid rüya.",
+    "tags": "En sık etiketler",
+    "noTags": "Rüyalarına etiket ekledikçe burada görünür."
+  },
+  "settings": {
+    "title": "Ayarlar",
+    "language": "Dil",
+    "langDevice": "Telefonun dili",
+    "rc": "Reality check",
+    "rcEnabled": "Gün içinde hatırlat",
+    "rcFrom": "Başlangıç",
+    "rcTo": "Bitiş",
+    "rcCount": "Günde kaç kez",
+    "sleep": "Uyku",
+    "bedtime": "Yatış saati",
+    "wbtbEnabled": "WBTB alarmı",
+    "wbtbHours": "Yatıştan sonra",
+    "wbtbHoursValue": "{{hours}} saat",
+    "wbtbNote": "Bu alarm bir bildirimdir. Telefon sessizde ya da odak modundaysa çalmayabilir. Önemli bir uyanış için telefonun kendi alarmını da kur.",
+    "permissionOff": "Bildirim izni kapalı. Hatırlatmalar için telefonun ayarlarından Berrak'a bildirim izni ver.",
+    "data": "Veriler",
+    "export": "Rüyaları dışa aktar",
+    "exportNote": "Tüm kayıtlar bir JSON dosyası olarak paylaşılır. Ses dosyaları dahil değildir.",
+    "exportFailed": "Dışa aktarılamadı. Tekrar dene."
+  },
+  "rc": {
+    "title": "Reality check",
+    "prompts": {
+      "1": "Burnunu kapatıp nefes almayı dene. Nefes alabiliyor musun?",
+      "2": "Ellerine bak ve parmaklarını say.",
+      "3": "Bir yazıyı oku, başka yere bak, sonra tekrar oku. Değişti mi?",
+      "4": "Saate iki kez bak. Aynı mı kaldı?",
+      "5": "Buraya nasıl geldiğini hatırlıyor musun?",
+      "6": "Parmağını avucuna bastır. İçinden geçiyor mu?",
+      "7": "Bir ışığı açıp kapatmayı dene. Çalışıyor mu?",
+      "8": "Etrafında tuhaf bir şey var mı? Rüyada olabilir misin?"
+    }
+  },
+  "wbtb": {
+    "notifTitle": "WBTB zamanı",
+    "notifBody": "Birkaç dakika uyanık kal, niyetini tekrarla, sonra uykuya dön."
+  },
+  "mild": {
+    "title": "Uykuya dönmeden önce",
+    "step1": "Az önceki rüyanı hatırla. Küçük bir ayrıntı da yeter.",
+    "step2": "Niyetini içinden tekrarla:",
+    "step3": "O rüyaya döndüğünü ve orada rüyada olduğunu fark ettiğini hayal et.",
+    "done": "Uykuya dön"
+  },
+  "intention": {
+    "title": "Bu gecenin niyeti",
+    "default": "Bu gece rüyada olduğumu fark edeceğim.",
+    "label": "Niyet cümlen",
+    "signs": "Son rüyalarındaki işaretler",
+    "noSigns": "Rüyalarına etiket ekledikçe sık geçen işaretler burada görünür.",
+    "save": "Kaydet"
+  },
+  "onboarding": {
+    "title1": "Lucid rüya, rüyada olduğunu fark etmektir",
+    "body1": "Berrak bunu garanti etmez. Rüyalarını kaydetmene, onları daha iyi hatırlamana ve araştırmalarda denenmiş alışkanlıkları sürdürmene yardım eder.",
+    "title2": "Gün içinde reality check",
+    "body2": "Gün içinde birkaç kez bildirim gelir, her birinde kısa bir test yaparsın. Alışkanlık oturunca aynı soruyu rüyada da sorabilirsin.",
+    "title3": "WBTB: uyan, sonra uykuya dön",
+    "body3": "Yatıştan birkaç saat sonra kısa bir uyanış, ardından niyet cümlesiyle uykuya dönüş. İstersen ayarlardan açarsın.",
+    "next": "Devam",
+    "allow": "Bildirimlere izin ver",
+    "skip": "Şimdilik izin verme"
   }
 }

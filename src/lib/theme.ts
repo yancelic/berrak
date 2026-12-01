@@ -14,12 +14,18 @@ export const space = { xs: 4, sm: 8, md: 16, lg: 24, xl: 40 } as const;
 
 export const radius = { md: 12, pill: 999 } as const;
 
-// shortcut: system fonts until Source Serif 4 / Nunito Sans are bundled.
+export const fonts = {
+  serif: 'SourceSerif4_400Regular',
+  sans: 'NunitoSans_400Regular',
+  sansBold: 'NunitoSans_600SemiBold',
+} as const;
+
 export const font = {
-  caption: { fontSize: 13, lineHeight: 18 },
-  body: { fontSize: 16, lineHeight: 24 },
-  button: { fontSize: 17, lineHeight: 22, fontWeight: '600' },
-  title: { fontSize: 28, lineHeight: 36, fontWeight: '400' },
+  caption: { fontFamily: fonts.sans, fontSize: 13, lineHeight: 18 },
+  body: { fontFamily: fonts.sans, fontSize: 16, lineHeight: 24 },
+  button: { fontFamily: fonts.sansBold, fontSize: 17, lineHeight: 22 },
+  title: { fontFamily: fonts.serif, fontSize: 28, lineHeight: 36 },
+  prose: { fontFamily: fonts.serif, fontSize: 18, lineHeight: 28 },
 } as const;
 
 // Half-asleep thumbs: every tappable target is at least this tall.

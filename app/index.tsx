@@ -24,6 +24,13 @@ export default function Today() {
         <Text style={styles.question} accessibilityRole="header">
           {t('home.question')}
         </Text>
+        <View style={{ flexDirection: 'row', gap: space.md }}>
+          {(['journal'] as const).map((r) => (
+            <Pressable key={r} accessibilityRole="link" onPress={() => router.push(`/${r}`)} style={{ minHeight: minTouch, justifyContent: 'center' }}>
+              <Text style={styles.secondaryLabel}>{t(`home.${r}`)}</Text>
+            </Pressable>
+          ))}
+        </View>
         {saved && (
           <Text style={styles.saved} accessibilityLiveRegion="polite">
             {t('home.saved')}
@@ -35,7 +42,7 @@ export default function Today() {
         <Pressable
           accessibilityRole="button"
           style={({ pressed }) => [styles.record, pressed && styles.pressed]}
-          onPress={() => router.push('/record')}
+          onPress={() => router.push({ pathname: '/record', params: { voice: '1' } })}
         >
           <Text style={styles.recordLabel}>{t('home.record')}</Text>
         </Pressable>
