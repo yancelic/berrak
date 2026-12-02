@@ -1,7 +1,7 @@
 import { router, useFocusEffect } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useCallback, useState } from 'react';
-import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { FlatList, StyleSheet, Text, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { filterDreams, listDreams, type Dream } from '@/db/dreams';
@@ -9,7 +9,7 @@ import { topTags } from '@/features/stats/stats';
 import { formatNight } from '@/lib/date';
 import { getLang, t } from '@/lib/i18n';
 import { colors, font, minTouch, radius, space } from '@/lib/theme';
-import { BackButton, Button, Chip, styles as ui } from '@/lib/ui';
+import { BackButton, Button, Chip, Pressy, styles as ui } from '@/lib/ui';
 
 export default function Journal() {
   const db = useSQLiteContext();
@@ -79,17 +79,17 @@ export default function Journal() {
 function Entry({ dream }: { dream: Dream }) {
   const marks = [dream.isLucid && t('journal.lucid'), dream.audioUri && t('journal.audio')].filter(Boolean).join(' · ');
   return (
-    <Pressable
+    <Pressy
       accessibilityRole="button"
       onPress={() => router.push({ pathname: '/dream/[id]', params: { id: dream.id } })}
-      style={({ pressed }) => [styles.entry, pressed && ui.pressed]}
+      style={styles.entry}
     >
       <Text style={styles.date}>{formatNight(dream.dreamDate, getLang())}</Text>
       <Text style={styles.preview} numberOfLines={2}>
         {dream.title || dream.body || t('journal.audioOnly')}
       </Text>
       {marks !== '' && <Text style={styles.marks}>{marks}</Text>}
-    </Pressable>
+    </Pressy>
   );
 }
 

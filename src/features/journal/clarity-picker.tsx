@@ -1,7 +1,8 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
 import { t } from '@/lib/i18n';
 import { colors, font, minTouch, radius, space } from '@/lib/theme';
+import { Pressy } from '@/lib/ui';
 
 const LEVELS = [1, 2, 3, 4, 5];
 
@@ -14,7 +15,7 @@ export function ClarityPicker({ value, onChange }: Props) {
       {LEVELS.map((level) => {
         const selected = level === value;
         return (
-          <Pressable
+          <Pressy
             key={level}
             accessibilityRole="radio"
             accessibilityLabel={t('record.clarityValue', { value: level })}
@@ -23,7 +24,7 @@ export function ClarityPicker({ value, onChange }: Props) {
             onPress={() => onChange(selected ? null : level)}
           >
             <Text style={[styles.label, selected && styles.selectedLabel]}>{level}</Text>
-          </Pressable>
+          </Pressy>
         );
       })}
     </View>

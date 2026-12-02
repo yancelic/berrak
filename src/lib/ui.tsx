@@ -1,13 +1,41 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
+import * as Haptics from 'expo-haptics';
 import { router } from 'expo-router';
 import type { ReactNode } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View, type PressableProps, type StyleProp, type ViewStyle } from 'react-native';
+import Animated, { ReduceMotion, useAnimatedStyle, useSharedValue, withSpring } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { t } from './i18n';
 import { colors, font, minTouch, radius, space } from './theme';
 
 export type IconName = keyof typeof Ionicons.glyphMap;
+
+const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
+const spring = { damping: 18, stiffness: 400, reduceMotion: ReduceMotion.System };
+
+/** Pressable that sinks slightly under the thumb and springs back on release. */
+export function Pressy({ style, onPressIn, onPressOut, ...rest }: Omit<PressableProps, 'style'> & { style?: StyleProp<ViewStyle> }) {
+  const scale = useSharedValue(1);
+  const anim = useAnimatedStyle(() => ({ transform: [{ scale: scale.get() }] }));
+  return (
+    <AnimatedPressable
+      {...rest}
+      onPressIn={(e) => {
+        scale.set(withSpring(0.96, spring));
+        onPressIn?.(e);
+      }}
+      onPressOut={(e) => {
+        scale.set(withSpring(1, spring));
+        onPressOut?.(e);
+      }}
+      style={[style, anim]}
+    />
+  );
+}
+
+/** Light tap felt only on actions that commit something; failures are ignored (no haptic motor). */
+export const tap = () => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
 
 type ButtonProps = {
   label: string;
@@ -21,17 +49,20 @@ type ButtonProps = {
 export function Button({ label, icon, onPress, kind = 'primary', busy, style }: ButtonProps) {
   const ink = kind === 'primary' ? colors.onAccent : kind === 'quiet' ? colors.textMuted : colors.text;
   return (
-    <Pressable
+    <Pressy
       accessibilityRole="button"
       accessibilityState={{ busy }}
-      onPress={onPress}
-      style={({ pressed }) => [styles.button, styles[kind], pressed && styles.pressed, style]}
+      onPress={() => {
+        if (kind === 'primary') tap();
+        onPress();
+      }}
+      style={[styles.button, styles[kind], style]}
     >
       {icon && <Ionicons name={icon} size={22} color={ink} />}
       <Text style={[styles.buttonLabel, kind === 'primary' ? styles.onAccent : kind === 'quiet' && styles.muted]}>
         {label}
       </Text>
-    </Pressable>
+    </Pressy>
   );
 }
 
@@ -44,15 +75,9 @@ export function IconButton({ icon, label, onPress, color = colors.text, size = 2
   size?: number;
 }) {
   return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      hitSlop={8}
-      onPress={onPress}
-      style={({ pressed }) => [styles.iconButton, pressed && styles.pressed]}
-    >
+    <Pressy accessibilityRole="button" accessibilityLabel={label} hitSlop={8} onPress={onPress} style={styles.iconButton}>
       <Ionicons name={icon} size={size} color={color} />
-    </Pressable>
+    </Pressy>
   );
 }
 
@@ -66,14 +91,17 @@ export function BackButton() {
 
 export function Chip({ label, selected, onPress }: { label: string; selected: boolean; onPress: () => void }) {
   return (
-    <Pressable
+    <Pressy
       accessibilityRole="button"
       accessibilityState={{ selected }}
-      onPress={onPress}
+      onPress={() => {
+        Haptics.selectionAsync().catch(() => {});
+        onPress();
+      }}
       style={[styles.chip, selected && styles.chipSelected]}
     >
       <Text style={[styles.chipLabel, selected && styles.onAccent]}>{label}</Text>
-    </Pressable>
+    </Pressy>
   );
 }
 
@@ -118,7 +146,6 @@ export const styles = StyleSheet.create({
   primary: { backgroundColor: colors.accent },
   secondary: { borderWidth: 1, borderColor: colors.border },
   quiet: {},
-  pressed: { opacity: 0.85 },
   buttonLabel: { ...font.button, color: colors.text },
   onAccent: { color: colors.onAccent },
   muted: { ...font.body, color: colors.textMuted },

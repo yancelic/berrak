@@ -1,6 +1,7 @@
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
 import { colors, font, minTouch, radius, space } from '@/lib/theme';
+import { Pressy } from '@/lib/ui';
 
 type Props = {
   label: string;
@@ -14,15 +15,15 @@ export function Stepper({ label, value, onMinus, onPlus }: Props) {
   return (
     <View style={styles.row}>
       <Text style={[styles.label, { flex: 1 }]}>{label}</Text>
-      <Pressable accessibilityRole="button" accessibilityLabel={`${label} −`} onPress={onMinus} style={styles.btn}>
+      <Pressy accessibilityRole="button" accessibilityLabel={`${label} −`} onPress={onMinus} style={styles.btn}>
         <Text style={styles.sign}>−</Text>
-      </Pressable>
+      </Pressy>
       <Text style={styles.value} accessibilityLiveRegion="polite">
         {value}
       </Text>
-      <Pressable accessibilityRole="button" accessibilityLabel={`${label} +`} onPress={onPlus} style={styles.btn}>
+      <Pressy accessibilityRole="button" accessibilityLabel={`${label} +`} onPress={onPlus} style={styles.btn}>
         <Text style={styles.sign}>+</Text>
-      </Pressable>
+      </Pressy>
     </View>
   );
 }
