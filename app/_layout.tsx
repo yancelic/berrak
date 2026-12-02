@@ -17,8 +17,16 @@ function Navigator() {
   return (
     <Stack
       key={settings.lang ?? 'device'}
-      screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }}
-    />
+      screenOptions={{
+        headerShown: false,
+        contentStyle: { backgroundColor: colors.bg },
+        animation: 'fade_from_bottom',
+        animationDuration: 280,
+      }}
+    >
+      {/* Recording rises from the thumb, like a sheet. */}
+      <Stack.Screen name="record" options={{ animation: 'slide_from_bottom', gestureDirection: 'vertical' }} />
+    </Stack>
   );
 }
 
