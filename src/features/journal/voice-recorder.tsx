@@ -7,6 +7,7 @@ import {
 } from 'expo-audio';
 import { useEffect, useState } from 'react';
 import { Text, View } from 'react-native';
+import Animated, { Easing, ReduceMotion, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
 
 import { t } from '@/lib/i18n';
 import { colors, font, space } from '@/lib/theme';
@@ -51,15 +52,33 @@ export function VoiceRecorder({ autoStart, onRecorded }: Props) {
     <View style={{ gap: space.sm }}>
       {state.isRecording ? (
         <>
-          <Text style={{ ...font.title, color: colors.accent }} accessibilityLiveRegion="polite">
-            {t('voice.recording', { time: clock(state.durationMillis) })}
-          </Text>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.md }}>
+            <Breath />
+            <Text style={{ ...font.title, color: colors.accent }} accessibilityLiveRegion="polite">
+              {t('voice.recording', { time: clock(state.durationMillis) })}
+            </Text>
+          </View>
           <Button label={t('voice.stop')} icon="stop" onPress={stop} />
         </>
       ) : (
         <Button label={t('voice.start')} icon="mic-outline" kind="secondary" onPress={start} />
       )}
       {denied && <Text style={{ ...font.body, color: colors.accent }}>{t('voice.denied')}</Text>}
+    </View>
+  );
+}
+
+/** A slow ring at breathing pace (~4 s): shows recording is live without demanding attention. */
+function Breath() {
+  const p = useSharedValue(0);
+  useEffect(() => {
+    p.set(withRepeat(withTiming(1, { duration: 4000, easing: Easing.inOut(Easing.sin) }), -1, true, undefined, ReduceMotion.System));
+  }, [p]);
+  const ring = useAnimatedStyle(() => ({ transform: [{ scale: 0.7 + p.get() * 0.3 }], opacity: 1 - p.get() * 0.6 }));
+  return (
+    <View style={{ width: 28, height: 28, alignItems: 'center', justifyContent: 'center' }}>
+      <Animated.View style={[{ position: 'absolute', width: 28, height: 28, borderRadius: 14, borderWidth: 2, borderColor: colors.accent }, ring]} />
+      <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: colors.accent }} />
     </View>
   );
 }
