@@ -2,6 +2,7 @@ import { Redirect, router, useFocusEffect, useLocalSearchParams } from 'expo-rou
 import { useSQLiteContext } from 'expo-sqlite';
 import { useCallback, useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { listDreams, type Dream } from '@/db/dreams';
@@ -86,15 +87,15 @@ export default function Today() {
           </Text>
         )}
         {saved && (
-          <Text style={styles.saved} accessibilityLiveRegion="polite">
+          <Animated.Text entering={FadeIn.duration(400)} exiting={FadeOut.duration(600)} style={styles.saved} accessibilityLiveRegion="polite">
             {t('home.saved')}
-          </Text>
+          </Animated.Text>
         )}
       </View>
 
       {/* The horizon: the last 14 nights, lit where a dream was recorded. */}
       <View style={[styles.horizon, { paddingBottom: insets.bottom + space.lg }]}>
-        <NightStrip nights={lastNights(dreams, tonight, 14)} />
+        <NightStrip nights={lastNights(dreams, tonight, 14)} glowLast={!!saved} />
         <Text style={styles.caption}>{days > 0 ? t('home.streak', { count: days }) : t('home.noStreak')}</Text>
         {night ? (
           <Button label={t('home.recordText')} icon="create-outline" kind="secondary" onPress={recordText} />

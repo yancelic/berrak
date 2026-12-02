@@ -1,3 +1,4 @@
+import * as Haptics from 'expo-haptics';
 import { router, useLocalSearchParams, usePreventRemove } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useEffect, useState } from 'react';
@@ -86,6 +87,7 @@ export default function Record() {
       else await updateDream(db, editId, input);
       if (savedAudio && savedAudio !== audioUri) deleteAudio(savedAudio);
       allowLeave();
+      Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
       if (editId === null) router.dismissTo({ pathname: '/', params: { saved: '1' } });
       else router.back();
     } catch {
