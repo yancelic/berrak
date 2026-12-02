@@ -2,6 +2,7 @@ import { router, useFocusEffect } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useCallback, useState } from 'react';
 import { FlatList, StyleSheet, Text, TextInput, View } from 'react-native';
+import Animated, { FadeIn } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { filterDreams, listDreams, type Dream } from '@/db/dreams';
@@ -70,7 +71,12 @@ export default function Journal() {
             <Text style={ui.textMuted}>{t('journal.noMatch')}</Text>
           )
         }
-        renderItem={({ item }) => <Entry dream={item} />}
+        renderItem={({ item, index }) => (
+          // Only the first screenful staggers; further rows just fade.
+          <Animated.View entering={FadeIn.duration(320).delay(Math.min(index, 8) * 40)}>
+            <Entry dream={item} />
+          </Animated.View>
+        )}
       />
     </View>
   );
